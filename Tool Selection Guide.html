@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tool Selection Guide</title>
+<meta name="claude:search" content="A two-tab Copilot guide. The Guide tab sorts work across six cards: Copilot Chat, M365 Copilot premium, Copilot in apps, Agents in Copilot (Agent Builder), Copilot Studio agents and Cowork. The Tool selector tab is a step-by-step flowchart of yes/no and choice questions, aligned with Microsoft guidance, that ends in one tool with a short reason why. Navy and orange workshop style, like a decision matrix or tool picker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1F2A4D; --head:#1F2A60; --orange:#B5520F; --paper:#F6F8FB; --panel:#EEF2F8; --card:#FFFFFF;
+  --ink:#1F2A4D; --muted:#5A6480; --line:#D4DBE8; --good:#1E7A4F; --good-bg:#E4F4EC;
+  --park:#8A5A00; --park-bg:#FFF4DC; --sel-bg:#1F2A60; --sel-ink:#FFFFFF; --focus:#FFB35C;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --navy:#E8ECF5; --head:#2E3B66; --paper:#121827; --panel:#1B2338; --card:#232C45; --ink:#E8ECF5; --muted:#A3ADC6;
+    --line:#34405F; --good:#5FD39A; --good-bg:#16352A; --park:#F5C26B; --park-bg:#3A2E14; --orange:#F08A45;
+    --sel-bg:#F08A45; --sel-ink:#121827;
+  }
+}
+:root[data-theme="dark"]{
+  --navy:#E8ECF5; --head:#2E3B66; --paper:#121827; --panel:#1B2338; --card:#232C45; --ink:#E8ECF5; --muted:#A3ADC6;
+  --line:#34405F; --good:#5FD39A; --good-bg:#16352A; --park:#F5C26B; --park-bg:#3A2E14; --orange:#F08A45;
+  --sel-bg:#F08A45; --sel-ink:#121827;
+}
+
+#guide{--bg:light-dark(#ffffff,#0f1226);--gi:light-dark(#101418,#eef0f7);--gn:light-dark(#232a5c,#c9cff5);--sub:light-dark(#4f5566,#a8aec4);--gc:light-dark(#f1f2f6,#1a1e3a);--q:light-dark(#ffffff,#0f1226);--track:light-dark(#d5d7e0,#33385e);--dk:#232a5c;--dkq:#2f377a}
+*,*::before,*::after{box-sizing:inherit;min-width:0}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);overflow-x:clip;
+  font-family:Figtree,"Segoe UI",system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1160px;margin:0 auto;padding:28px 24px 48px}
+button{font:inherit;font-weight:600;border-radius:8px;padding:9px 15px;cursor:pointer;border:2px solid var(--navy);background:transparent;color:var(--navy);min-height:44px}
+button.primary{background:var(--orange);border-color:var(--orange);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,.cell:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+
+.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1.5px solid var(--line)}
+.tabs nav{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;gap:6px}
+.tabs a{display:flex;align-items:center;min-height:52px;padding:0 16px;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.tabs a[aria-selected="true"]{color:var(--navy);border-color:var(--orange)}
+#guide{background:var(--bg);color:var(--gi);font:17px/1.55 Inter,system-ui,sans-serif;min-height:100vh}
+[hidden]{display:none!important}
+</style>
+<style>
+#guide .w{max-width:1240px;margin:0 auto;padding:48px 20px 56px}
+#guide h1{font:800 clamp(32px,5vw,52px)/1.05 "Inter Tight",Inter,sans-serif;margin:0;color:var(--gi)}
+#guide .lede{margin:20px 0 40px;max-width:80ch;font-size:clamp(16px,1.6vw,19px)}
+#guide .grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+#guide .c{background:var(--gc);color:var(--gn);padding:30px 26px 34px;display:flex;flex-direction:column}
+#guide .c.dk{background:var(--dk);color:#fff}
+#guide .c h2{font:700 26px/1.15 "Inter Tight",Inter,sans-serif;margin:0}
+#guide .c .tag{color:var(--sub);margin:8px 0 22px;font-size:17px}
+#guide .c.dk .tag{color:#d7dbf5}
+#guide .m{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#guide .m i{height:6px;background:var(--track)}
+#guide .m i.on{background:var(--gn)}
+#guide .c.dk .m i{background:#fff}
+#guide .lv{font-weight:700;margin:16px 0 26px}
+#guide .c h3{font-size:18px;margin:0 0 6px}
+#guide .c p{margin:0;color:var(--gi);font-size:17px}
+#guide .c.dk p{color:#fff}
+#guide .q{background:var(--q);color:var(--gn);font-weight:700;font-size:18px;padding:20px 20px;margin:20px -6px 22px;min-height:92px;display:flex;align-items:center}
+#guide .c.dk .q{background:var(--dkq);color:#fff}
+#guide .ex{font-size:16px!important}
+#guide .try{margin-top:26px;font-size:18px}
+#guide .try b{color:var(--gn)}
+#sel .crumb{font-size:14px;margin:0 0 14px}
+#sel .crumb a{color:var(--muted);font-weight:600}
+#sel .eyebrow{margin:0;font-size:14px;font-weight:800;color:var(--orange)}
+#sel h1{margin:2px 0 0;font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:var(--navy)}
+#sel .lede{margin:8px 0 20px;color:var(--muted);max-width:72ch}
+#sel .name label{display:block;font-weight:700;margin-bottom:4px}
+#sel .name input{width:100%;font:inherit;font-size:18px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+#sel .samples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 16px}
+#sel .samples span{color:var(--muted);font-size:14px}
+#sel .samples button{padding:6px 12px;font-size:14px;border-width:1.5px;border-color:var(--line);color:var(--muted);background:var(--card);min-height:36px}
+#sel .flow{max-width:760px}
+#sel .node{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 18px}
+#sel .node .k{font-size:13px;font-weight:700;color:var(--muted)}
+#sel .node.done{display:flex;gap:14px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#sel .node.done .a{background:var(--panel);font-weight:700;border-radius:999px;padding:4px 12px;font-size:14px}
+#sel .node.done button{min-height:36px;padding:2px 10px;font-size:14px;border-width:1.5px;border-color:var(--line);color:var(--muted)}
+#sel .node.now{border:2px solid var(--head);padding:18px 20px}
+#sel .node.now h2{margin:2px 0 4px;font-size:22px;line-height:1.25}
+#sel .node.now p{margin:0 0 14px;color:var(--muted);font-size:15px}
+#sel .opts{display:flex;flex-wrap:wrap;gap:10px}
+#sel .opts button{border-color:var(--head);text-align:left}
+#sel .opts button:hover{background:var(--head);color:#fff}
+#sel .arrow{width:2px;height:22px;background:var(--line);margin-left:28px;position:relative}
+#sel .arrow::after{content:"";position:absolute;left:-5px;bottom:-2px;border:6px solid transparent;border-top-color:var(--line);border-bottom:0}
+#sel .end{background:var(--head);color:#fff;border-radius:14px;padding:22px 24px}
+#sel .end .k{color:#c9d0ea}
+#sel .end h2{margin:2px 0 6px;font-size:clamp(26px,3.4vw,34px);line-height:1.1}
+#sel .end .tag{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:14px;border-radius:6px;padding:2px 10px}
+#sel .end p{margin:12px 0 0;font-size:16px}
+#sel .end b{display:block;font-size:13px;color:#c9d0ea}
+#sel .end .nt{background:rgba(255,255,255,.1);border-radius:8px;padding:8px 12px;font-size:14px}
+#sel .bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#sel .src{font-size:13px;color:var(--muted);margin-top:22px;max-width:760px}
+#sel .src a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="tabs"><nav role="tablist"><a href="#guide" role="tab" id="t-guide">Guide</a><a href="#selector" role="tab" id="t-selector">Tool selector</a></nav></div>
+<div id="guide" role="tabpanel"><main class="w">
+  <h1>Sort the work before enabling anything</h1>
+  <p class="lede">Six ways to work with Copilot, in increasing order of delegation. The question in the middle of each card decides the tool faster than any policy.</p>
+  <div class="grid" id="g"></div>
+  <p class="try"><b>Try it with your team:</b> sort your recurring tasks across these six cards. Whatever lands on the right is a Cowork candidate.</p>
+  <p class="try"><a href="#selector" style="color:var(--gn);font-weight:700">Not sure which card? Walk through the tool selector →</a></p>
+</main></div>
+<div id="sel" role="tabpanel" hidden><div class="wrap">
+  <p class="eyebrow">Which Copilot tool fits</p>
+  <h1>Pick the tool before you build</h1>
+  <p class="lede">Answer one question at a time. Each answer leads to the next question until you reach the tool, with a short reason why.</p>
+  <div class="flow" id="flow" aria-live="polite"></div>
+</div></div>
+<script>
+{
+const cards=[
+ ['Copilot Chat','The everyday chat assistant',1,'Light','You need a quick answer, summary or first draft, in the flow of a chat.','Can I get it in a single ask?','“Summarise this 30-message thread and draft a reply proposing Thursday.”'],
+ ['M365 Copilot premium','Chat grounded in your work',2,'Light','The answer lives in your own mail, meetings, chats and files, or you need Researcher or Analyst.','Does it need my work data?','“Prep me for tomorrow’s 10am: what we agreed last time, open actions and the latest deck.”'],
+ ['Copilot in apps','Help inside your files',3,'Light to medium','You are in Word, Excel, PowerPoint, Outlook or Teams and want help in context.','Am I editing one file right now?','“In Excel, flag every invoice 30+ days overdue and pivot totals by vendor.”'],
+ ['Agents in Copilot','Agent Builder: a retrieval helper for one job',4,'Medium to heavy','You ask the same scoped questions and want answers from set knowledge: SharePoint, files or Copilot connectors. Retrieval only, no actions.','Same question, same knowledge, again and again?','“Ask the HR-Policy agent how many carry-over leave days a France employee keeps.”'],
+ ['Copilot Studio agents','Built and governed for many',5,'Heavy','A large group needs the same governed process that reads and writes to business systems like Salesforce, enriched by Work IQ from emails, meetings and messages.','Does it need our systems, at scale?','“Sales agent: read this week’s customer emails and Teams threads, update the Salesforce opportunity and log next steps for the account team.”'],
+ ['Cowork','The agentic teammate',6,'Heavy','A complex job: many sources, several deliverables, an hour or more of your time.','A big one-off across several tools?','“Read our IT policy and past comms, then build the rollout pack: announcement, FAQ, briefing and a phased Excel plan.”']];
+document.getElementById('g').innerHTML=cards.map((c,i)=>`<article class="c${i==5?' dk':''}">
+<h2>${c[0]}</h2><div class="tag">${c[1]}</div>
+<div class="m" aria-label="Weight ${c[2]} of 6">${[1,2,3,4,5,6].map(n=>`<i class="${n<=c[2]?'on':''}"></i>`).join('')}</div>
+<div class="lv">${c[3]}</div>
+<h3>Use it when</h3><p>${c[4]}</p>
+<div class="q">${c[5]}</div>
+<h3>Example</h3><p class="ex">${c[6]}</p></article>`).join('');
+}
+</script>
+<script>
+{
+const N={
+ start:{q:'Do you want an answer, or something done?',h:'Microsoft’s rule of thumb: use Chat when you want an answer, Cowork when you want something done.',o:[['An answer, draft, summary or idea','rep'],['Something done: tasks completed, files produced, actions taken','who']]},
+ rep:{q:'Is it the same scoped question, asked again and again?',h:'By you or by others, on the same topic or knowledge.',o:[['Yes, repeatedly','ext'],['No, it changes each time','data']]},
+ data:{q:'Does it need your own work data?',h:'Your emails, meetings, chats and files, through Work IQ.',o:[['No, web knowledge or a file I upload','chat'],['Yes, my work data','file']]},
+ file:{q:'Are you working inside one open file?',h:'A Word document, Excel workbook, PowerPoint deck or Outlook email.',o:[['Yes, in the file','apps'],['No, across my work','prem']]},
+ who:{q:'Who is it for?',h:'Delegation to Cowork is personal. Shared, repeatable work belongs in an agent.',o:[['Me, for my own work','multi'],['A team or a large group, the same way every time','ext']]},
+ multi:{q:'Can you describe an outcome that spans several tasks or deliverables?',h:'For example: research, then a deck, a briefing and a scheduled review.',o:[['Yes, several tasks or deliverables','cowork'],['No, one change in the file I have open','apps'],['No, it is really one prompt','data']]},
+ ext:{q:'Do users need an external channel, such as a customer-facing website?',h:'First question in Microsoft’s Agent Builder vs Copilot Studio decision guide.',o:[['Yes','studio'],['No, inside Microsoft 365 Copilot and Teams','fit']]},
+ fit:{q:'Can instructions plus supported knowledge meet it?',h:'Knowledge from SharePoint, files or Copilot connectors, answering questions only.',o:[['Yes, answers from set knowledge','builder'],['No, it must act in business systems, run workflows or approvals, or needs connector governance and ALM','studio']]}
+};
+const T={
+ chat:['Copilot Chat','No build needed','It is a single ask on web knowledge or a file you upload. You stay in the driver’s seat, reviewing each result.','Open Microsoft 365 Copilot Chat and describe the task.',''],
+ prem:['M365 Copilot premium','Licence needed','The answer lives in your own mail, meetings, chats and files, which Copilot reaches through Work IQ.','Ask in Microsoft 365 Copilot. Use Researcher or Analyst for deeper work.','Needs a Microsoft 365 Copilot licence.'],
+ apps:['Copilot in apps','Licence needed','You are working inside one file, so Copilot in Word, Excel, PowerPoint or Outlook helps in context.','Open the file and use Copilot from the app.','Needs a Microsoft 365 Copilot licence; tenants over 2,000 seats have no in-app Copilot for unlicensed users.'],
+ builder:['Agents in Copilot (Agent Builder)','Build it yourself','It is repeatable, scoped work that instructions plus set knowledge can meet. Microsoft suggests starting with Agent Builder here.','Create the agent in Agent Builder, add the SharePoint knowledge or Copilot connector, test it, then share.','Retrieval only. SharePoint knowledge needs a Microsoft 365 Copilot licence or metering.'],
+ studio:['Copilot Studio agents','Needs review and approval','It needs what only Copilot Studio offers: external channels, actions in business systems, workflows, connector governance or ALM.','Submit the use case intake form for review, approval, build and credits.','Uses Copilot Credits. An Agent Builder agent can be copied to Copilot Studio if it outgrows Agent Builder.'],
+ cowork:['Cowork','Delegate it','You can describe an outcome that spans several tasks and deliverables. Cowork plans it, carries it out and checks in for approval.','Open Cowork in Microsoft 365 Copilot: state the outcome, inputs, constraints and what needs your approval.','Needs a Microsoft 365 Copilot licence plus usage-based billing in Copilot Credits.']
+};
+let path=[];
+const $=id=>document.getElementById(id);
+const esc=s=>s;
+function render(){
+  const f=$('flow'); let html=''; let cur='start';
+  path.forEach((p,i)=>{
+    const n=N[p.node];
+    html+=`<div class="node done"><div><div class="k">Step ${i+1}</div>${n.q}</div><div><span class="a">${n.o[p.pick][0]}</span> <button data-back="${i}">Change</button></div></div><div class="arrow"></div>`;
+    cur=n.o[p.pick][1];
+  });
+  if(N[cur]){
+    const n=N[cur];
+    html+=`<div class="node now"><div class="k">Step ${path.length+1}</div><h2>${n.q}</h2><p>${n.h}</p><div class="opts">${n.o.map((o,i)=>`<button data-pick="${i}" data-node="${cur}">${o[0]}</button>`).join('')}</div></div>`;
+  }else{
+    const t=T[cur];
+    html+=`<div class="end"><div class="k">Recommended tool</div><h2>${t[0]}</h2><span class="tag">${t[1]}</span><p><b>Why this tool</b>${t[2]}</p><p><b>Next step</b>${t[3]}</p>${t[4]?`<p class="nt">${t[4]}</p>`:''}</div>`;
+  }
+  html+=`<div class="bar">${path.length?'<button id="back">Back</button><button id="restart">Start again</button>':''}</div>`;
+  f.innerHTML=html;
+  f.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{path.push({node:b.dataset.node,pick:+b.dataset.pick});render()});
+  f.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>{path=path.slice(0,+b.dataset.back);render()});
+  if($('back'))$('back').onclick=()=>{path.pop();render()};
+  if($('restart'))$('restart').onclick=()=>{path=[];render()};
+}
+render();
+}
+</script>
+<script>
+{
+const show=()=>{const sel=location.hash==='#selector';
+document.getElementById('guide').hidden=sel;document.getElementById('sel').hidden=!sel;
+document.getElementById('t-guide').setAttribute('aria-selected',!sel);document.getElementById('t-selector').setAttribute('aria-selected',sel);
+window.scrollTo(0,0)};
+addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
